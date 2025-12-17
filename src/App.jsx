@@ -1,4 +1,6 @@
 import React, { useRef, useEffect, Children, useState } from "react";
+import './navMarquee.css';
+import NavMarquee from './components/NavMarquee';
 import gsap from "gsap";
 import { ScrollTrigger, TextPlugin } from "gsap/all";
 import LocomotiveScroll from "locomotive-scroll";
@@ -7,6 +9,7 @@ const App = () => {
   const [circleHover, setCircleHover] = useState(false);
   const [email, setEmail] = useState('');
   gsap.registerPlugin(TextPlugin)
+  const [navMarquee, setNavMarquee] = useState({ show: false, text: '' });
   const headingh1ref = useRef(null);
   const heading2ref = useRef(null)
   useEffect(() => {
@@ -20,7 +23,6 @@ const App = () => {
       smooth: true,
     });
 
-    // Tell ScrollTrigger to use Locomotive for scrolling
     ScrollTrigger.scrollerProxy(scrollEl, {
       scrollTop(value) {
         return arguments.length
@@ -151,19 +153,6 @@ const App = () => {
         crsr.style.zIndex = "8"
       })
     })  
-
-    var h4 = document.querySelectorAll(".nav h4")
-    var purple = document.querySelector(".purple")
-    h4.forEach((elem)=>{
-      elem.addEventListener("mouseenter",()=>{
-        purple.style.display = "block"
-        purple.style.opacity = 1
-      })
-      elem.addEventListener("mouseout",()=>{
-        purple.style.display = "block"
-        purple.style.opacity = 0
-      })
-    })
    
   }, [])
   
@@ -174,20 +163,28 @@ const App = () => {
     <div className="cursor   w-[22px] h-[22px] mix-blend-difference ppmori text-center flex items-center justify-center rounded-full bg-[#edbfff] fixed z-[55] ">
     </div>
     <div className="nav ppmori fixed z-50 text-white backdrop-blur-xs mix-blend-difference  w-full flex items-center justify-between px-7.5 py-4.5">
-          <img
-            className="lg:w-[2.5vw] w-[5vw]"
-            src="https://duo-studio-webclone.netlify.app/Resources/Images/logo.svg"
-            alt=""
-          />
-          <div className="nav-prt2 lg:text-[1vw] text-[3vw] ppmori uppercase flex items-center gap-8">
-            <h4 className="border-b-[2px] leading-4 border-solid border-white">Home</h4>
-            <h4>Work</h4>
-            <h4>Studio</h4>
-            <h4>Contact</h4>
-          </div>
-          <div className="circ w-5 h-5 rounded-full bg-white"></div>
+      <img
+        className="lg:w-[2.5vw] w-[5vw]"
+        src="https://duo-studio-webclone.netlify.app/Resources/Images/logo.svg"
+        alt=""
+      />
+      <div className="nav-prt2 lg:text-[1vw] text-[3vw] ppmori uppercase flex items-center gap-8">
+        {['Home', 'Work', 'Studio', 'Contact'].map((item, idx) => (
+          <h4
+            key={item}
+            className={`overflow-hidden px-2 cursor-pointer ${idx === 0 ? 'border-b-[2px] border-solid border-white' : ''}`}
+            onMouseEnter={() => setNavMarquee({ show: true, text: item })}
+            onMouseLeave={() => setNavMarquee({ show: false, text: '' })}
+          >
+            <span>{item}</span>
+          </h4>
+        ))}
+      </div>
+      <div className="circ w-5 h-5 rounded-full bg-white"></div>
     </div>
-    <div className="purple z-1 w-full h-screen transition-all ease-out duration-500 fixed top-0 opacity-0 hidden bg-[#EDBFFF] "></div>
+    {/*  Marquee Overlay */}
+    {navMarquee.show && <NavMarquee text={navMarquee.text} />}
+    <div className="purple z-40 w-full h-screen transition-all ease-out duration-500 fixed top-0 opacity-0 bg-[#EDBFFF] translate-x-full pointer-events-none"></div>
     <div  className="main overflow-hidden bg-[#0F0D0D] text-white">
       <div className="page1 pt-[14vw] w-full min-h-screen relative z-10">
         

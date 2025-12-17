@@ -1,0 +1,31 @@
+@keyframes nav-marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+.nav-marquee-outer {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  height: 9vw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.nav-marquee-track {
+  display: flex;
+  width: 200vw;
+  animation: nav-marquee 10s linear infinite;
+}
+
+.nav-marquee-text {
+  font-size: 7vw;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #111;
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-right: 2vw;
+}
