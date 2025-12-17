@@ -4,7 +4,8 @@ import { ScrollTrigger, TextPlugin } from "gsap/all";
 import LocomotiveScroll from "locomotive-scroll";
 
 const App = () => {
-  const [videoSound, setVideoSound] = useState(true)
+  const [circleHover, setCircleHover] = useState(false);
+  const [email, setEmail] = useState('');
   gsap.registerPlugin(TextPlugin)
   const headingh1ref = useRef(null);
   const heading2ref = useRef(null)
@@ -201,16 +202,13 @@ const App = () => {
          className="text-[7.5vw] leading-none ppmori ml-[26vw]">
           brand experiences
         </h2>
-        <video onClick={async()=>{
+        <video onClick={()=>{
           const video = document.querySelector('.video1')
-          setVideoSound((e)=>!e)
-          if (videoSound)
-          {
-            video.muted = false
+          video.muted = !video.muted
+          if (!video.muted) {
             video.volume = 1
           }
-          else video.muted = true
-          
+          setVideoSound(!video.muted)
         }}
           onMouseOver={()=>addTextInCursor("Sound On")}
           onMouseLeave={removeTextInCursor}
@@ -329,8 +327,41 @@ const App = () => {
           </div>
         </div>
       </div>
-      <div className="footer h-[90vh] w-full bg-[#EDBFFF] ">
-
+      <div className="footer w-full min-h-[80vh] text-black bg-[#e9badc] py-[7vw] px-[6vw]">
+        <div className="top w-[96%] flex justify-between items-center border-b-2 border-black pb-[5vw]">
+          <div className="footer_description ppmori text-black font-bold text-5xl">
+            <h1>LET'S CREATE AN EXPERIENCE AS</h1>
+            <h1>REMARKABLE AS YOUR BUSINESS</h1>
+          </div>
+          <div 
+            className={`circle ppmori w-[150px] h-[150px] rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer ${circleHover ? 'bg-black text-white' : 'bg-white text-black'}`}
+            onMouseEnter={() => setCircleHover(true)}
+            onMouseLeave={() => setCircleHover(false)}
+          >
+            <p>Get in Touch</p>
+          </div>
+        </div>
+        <div className="bottom w-[96%] h-[60%] flex items-center justify-between pt-[7vw]">
+          <div className="bottom_description ppmori w-[35vw]">
+            <h4 className="text-[1.7vw] font-normal">Don't miss out. Stay in the loop.</h4>
+            <input 
+              type="email" 
+              name="email" 
+              placeholder="default@gmail.com" 
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="border-none bg-transparent border-b-2 relative  border-black w-[250px] text-[1.2vw] mt-[2.5vw] outline-none"
+            />
+            <div className="w-[25vw] absolute bg-black h-[2px] rounded-2xl"></div>
+            <button 
+              className="w-[8vw] h-[2vw] rounded-[20px] bg-transparent text-[1vw] relative left-[27vw] border border-black cursor-pointer"
+            >
+              Subscribe
+            </button>
+            <p className="mt-[1vw]">@2025 Kshitiz Jain | Privacy Policy</p>
+          </div>
+          <h1 className="ppmori text-[1.7vw] font-normal">kshitizjain2020@gmail.com</h1>
+        </div>
       </div>
     </div>
     </div>
