@@ -1,12 +1,51 @@
-# React + Vite
+# Duo Studio Web Clone
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, animated React web clone of the Duo Studio agency site, featuring:
 
-Currently, two official plugins are available:
+- Animated hero section with GSAP and Locomotive Scroll
+- Custom animated cursor
+- Interactive navbar with pink overlay and infinite marquee effect
+- Responsive, visually rich project and about sections
+- Tailwind CSS utility classes for layout and style
+- Custom CSS for marquee animation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- **GSAP Animations**: Smooth scroll, text, and video transitions
+- **Locomotive Scroll**: Parallax and smooth scrolling
+- **Custom Navbar Marquee**: Pink overlay with infinite scrolling text on hover
+- **Animated Cursor**: Follows mouse, changes on hover
+- **Responsive Design**: Looks great on all devices
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+1. **Install dependencies**
+	```bash
+	npm install
+	```
+2. **Start the development server**
+	```bash
+	npm run dev
+	```
+3. **Open in browser**
+	Visit [http://localhost:5173](http://localhost:5173) (or the port shown in your terminal)
+
+## Project Structure
+
+- `src/App.jsx` — Main React component, all page sections and logic
+- `src/NavMarquee.jsx` — Reusable marquee overlay component
+- `src/navMarquee.css` — Custom CSS for marquee animation
+- `public/` — Static assets (images, video, etc.)
+
+## Customization
+- Edit `src/App.jsx` and `src/NavMarquee.jsx` to change content or effects
+- Adjust animation speed or style in `src/navMarquee.css`
+
+## Credits
+- [GSAP](https://greensock.com/gsap/)
+- [Locomotive Scroll](https://locomotivemtl.github.io/locomotive-scroll/)
+- [Duo Studio](https://duostudio.co/) (original design inspiration)
+
+---
+
+**Made with React, GSAP, and love.**
