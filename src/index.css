@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@font-face {
+  font-family: 'ppmori';
+  src: url('./assets/ppmori.ttf') ;
+}
+
+.ppmori {
+  font-family: 'ppmori',sans-serif;
+}
+.ppmori-light {
+  font-family: 'ppmori',sans-serif;
+  font-weight: 200;
+};
+
